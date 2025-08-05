@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Story GPT - Generate Professional User Stories</title>
+    <link rel="stylesheet" href="user-story-gpt.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Back to Hub -->
+        <div class="back-to-hub">
+            <a href="pm-toolkit-hub.html" class="back-link">
+                ← Back to PM Toolkit Hub
+            </a>
+        </div>
+        
+        <!-- Header -->
+        <header class="header">
+            <h1>User Story GPT</h1>
+            <p class="subtitle">You didn't become a PM to spend hours writing user stories. Let User Story GPT handle the heavy lifting so you can focus on discovery, strategy, and shipping great products.</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Form -->
+            <div class="input-section">
+                <form id="user-story-form">
+                    <!-- Idea Description -->
+                    <div class="form-group">
+                        <label for="idea-description">Idea Description</label>
+                        <div class="character-count">
+                            <span id="char-count">0</span>/500 Characters: Describe your idea or feature
+                        </div>
+                        <textarea 
+                            id="idea-description" 
+                            placeholder="e.g. A feature provides users with live updates on their food delivery status from the moment they place an order until it reaches their doorstep."
+                            rows="4"
+                            maxlength="500"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Website Domain -->
+                    <div class="form-group">
+                        <label for="website-domain">Website Domain (Optional)</label>
+                        <input 
+                            type="url" 
+                            id="website-domain" 
+                            placeholder="e.g. example.com"
+                        >
+                    </div>
+
+                    <!-- Additional Context -->
+                    <div class="form-group">
+                        <label for="additional-context">Additional Context (Optional)</label>
+                        <textarea 
+                            id="additional-context" 
+                            placeholder="Any additional context that might help"
+                            rows="3"
+                            maxlength="1000"
+                        ></textarea>
+                    </div>
+
+                    <!-- Product Domain -->
+                    <div class="form-group">
+                        <label for="product-domain">Product Domain</label>
+                        <select id="product-domain" required>
+                            <option value="">Select a domain</option>
+                            <option value="SaaS">SaaS</option>
+                            <option value="E-commerce">E-commerce</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Education">Education</option>
+                            <option value="FinTech">FinTech</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Productivity">Productivity</option>
+                            <option value="Social Media">Social Media</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Food & Delivery">Food & Delivery</option>
+                            <option value="Real Estate">Real Estate</option>
+                            <option value="Automotive">Automotive</option>
+                            <option value="Gaming">Gaming</option>
+                            <option value="IoT">IoT</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Target User Profile -->
+                    <div class="form-group">
+                        <label for="target-user">Target User Profile</label>
+                        <textarea 
+                            id="target-user" 
+                            placeholder="Describe the target user: role, goals, pain points, behaviors, technical expertise level, environment, etc."
+                            rows="3"
+                            maxlength="500"
+                        ></textarea>
+                    </div>
+
+                    <!-- Advanced Options -->
+                    <div class="advanced-options">
+                        <h3>Advanced Options</h3>
+                        
+                        <div class="form-group">
+                            <label for="priority-level">Priority Level</label>
+                            <select id="priority-level">
+                                <option value="">Auto-determine</option>
+                                <option value="Critical">Critical</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="include-acceptance-criteria" checked>
+                                Include Acceptance Criteria
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="include-dependencies">
+                                Include Dependencies & Blockers
+                            </label>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" id="include-epic-context">
+                                Include Epic Context
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="submit" class="generate-btn" id="generate-btn">
+                        <span class="btn-text">Generate Story</span>
+                        <span class="btn-loading" style="display: none;">Generating...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="output-placeholder" id="output-placeholder">
+                    <div class="document-icon">📄</div>
+                    <p>Your generated user story will appear here</p>
+                </div>
+                
+                <div class="output-content" id="output-content" style="display: none;">
+                    <div class="output-header">
+                        <h3>Generated User Story</h3>
+                        <div class="output-actions">
+                            <button class="copy-btn" id="copy-btn">Copy</button>
+                            <button class="regenerate-btn" id="regenerate-btn">Regenerate</button>
+                        </div>
+                    </div>
+                    
+                    <div class="user-story-output" id="user-story-output">
+                        <!-- Generated content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Templates Section -->
+        <div class="templates-section">
+            <h2>Popular Templates</h2>
+            <div class="templates-grid">
+                <div class="template-card" data-template="ecommerce">
+                    <h4>E-commerce Product Search</h4>
+                    <p>Search and filter products effectively</p>
+                </div>
+                <div class="template-card" data-template="saas-dashboard">
+                    <h4>SaaS Dashboard Analytics</h4>
+                    <p>View key metrics and insights</p>
+                </div>
+                <div class="template-card" data-template="mobile-notifications">
+                    <h4>Mobile Push Notifications</h4>
+                    <p>Receive timely updates and alerts</p>
+                </div>
+                <div class="template-card" data-template="user-onboarding">
+                    <h4>User Onboarding Flow</h4>
+                    <p>Complete account setup and tutorial</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 User Story GPT. Built for Product Managers who ship great products.</p>
+        </footer>
+    </div>
+
+    <script src="user-story-gpt-clean.js"></script>
+</body>
+</html>
